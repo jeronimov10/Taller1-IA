@@ -65,6 +65,8 @@ def aStarSearch(problem: SearchProblem, heuristic=nullHeuristic):
         if problem.isGoalState(current):
             path = []
             while current != start:
+                prev, action = came_from[current]
+                path.append(action)
                 current = prev
             path.reverse()
             return path
