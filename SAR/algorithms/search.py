@@ -97,8 +97,31 @@ def aStarSearch(problem: SearchProblem, heuristic=nullHeuristic):
     """
     Search the node that has the lowest combined cost and heuristic first.
     """
-    # TODO: Add your code here
-    utils.raiseNotDefined()
+    start = problem.getStartState()
+    if problem.isGoalState(start):
+        return []
+    priority_queue = utils.PriorityQueue()
+    priority_queue.push(start, heuristic(start, problem))
+    g_score = {start: 0}
+    came_from = {}
+    while not priority_queue.isEmpty():
+        current = priority_queue.pop()
+        if problem.isGoalState(current):
+            path = []
+            while current != start:
+                prev, action = came_from[current]
+                path.append(action)
+                current = prev
+            path.reverse()
+            return path
+        for successor, action, step_cost in problem.getSuccessors(current):
+            new_g = g_score[current] + step_cost
+            if successor not in g_score or new_g < g_score[successor]:
+                g_score[successor] = new_g
+                f = new_g + heuristic(successor, problem)
+                priority_queue.update(successor, f)
+                came_from[successor] = (current, action)
+    return []
 
 
 # Abbreviations (you can use them for the -f option in main.py)
