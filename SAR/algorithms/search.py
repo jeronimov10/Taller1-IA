@@ -73,9 +73,24 @@ def uniformCostSearch(problem: SearchProblem):
     """
     Search the node of least total cost first.
     """
-
-    # TODO: Add your code here
-    utils.raiseNotDefined()
+    start = problem.getStartState()
+    if problem.isGoalState(start):
+        return []
+    frontier = utils.PriorityQueue()
+    frontier.push((start, [], 0), 0)
+    bestCost = {start: 0}
+    while not frontier.isEmpty():
+        state, actions, costSoFar = frontier.pop()
+        if costSoFar != bestCost.get(state, float("inf")):
+            continue
+        if problem.isGoalState(state):
+            return actions
+        for succ, action, stepCost in problem.getSuccessors(state):
+            newCost = costSoFar + stepCost
+            if newCost < bestCost.get(succ, float("inf")):
+                bestCost[succ] = newCost
+                frontier.push((succ, actions + [action], newCost), newCost)
+    return []
 
 
 def aStarSearch(problem: SearchProblem, heuristic=nullHeuristic):
